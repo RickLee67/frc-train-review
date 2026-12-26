@@ -1964,8 +1964,8 @@ Production 平台（`https://frc-annotation.vercel.app`）端到端冒煙測試�
 - `UnauthorizedError extends Error { status = 401 }`（`lib/rbac.ts`）— null-session 分支的 typed error，取代 `Error('unauthorized')`
 
 ### 部署（session 結尾）
-- `vercel git connect https://github.com/0908869905/frc-train-review.git` — Vercel `frc-annotation` project 接上 GitHub（未來 push master 會自動部署）
-- 第一次 `vercel deploy --prod --yes` → `https://frc-annotation-fyksxyone-0908869905s-projects.vercel.app`
+- `vercel git connect https://github.com/RickLee67/frc-train-review.git` — Vercel `frc-annotation` project 接上 GitHub（未來 push master 會自動部署）
+- 第一次 `vercel deploy --prod --yes` → `https://frc-annotation-fyksxyone-[team].vercel.app`
 - 加 `REVIEWER_PASSWORD_HASH`（`<已移除>` 的 argon2id）+ `ADMIN_PASSWORD_HASH`（`<已移除>` 的 argon2id）到 Production/Preview/Development 三環境
 - `prisma migrate deploy`：prod Neon DB 已同步，0 pending
 - 第二次 `vercel deploy --prod` → aliased to `https://frc-annotation.vercel.app`
@@ -2172,7 +2172,7 @@ Production 平台（`https://frc-annotation.vercel.app`）端到端冒煙測試�
 - Vercel production：https://frc-annotation.vercel.app
 - Database：Neon Postgres（Vercel Marketplace）
 - Blob：Vercel Blob
-- 已推 `https://github.com/0908869905/frc-train-review`（private），remote `origin`。途中需 `gh auth refresh -s workflow`（`web-ci.yml` 需要 workflow scope）
+- 已推 `https://github.com/RickLee67/frc-train-review`（private），remote `origin`。途中需 `gh auth refresh -s workflow`（`web-ci.yml` 需要 workflow scope）
 
 ### 寫入 ~/.claude/ERROR_LOG.md 的 4 筆通用錯誤
 1. Prisma 7 `new PrismaClient()` 必須帶 adapter 或 accelerateUrl
@@ -2249,7 +2249,7 @@ Production 平台（`https://frc-annotation.vercel.app`）端到端冒煙測試�
   - 加 `web/.vercelignore` 防 `.env` 被上傳到 deploy bundle
   - `vercel deploy --prod --yes` 成功
   - **Production URL**：https://frc-annotation.vercel.app （已驗證頁面顯示 M0 placeholder）
-  - **Preview URL**：https://frc-annotation-cmxvcsxx1-0908869905s-projects.vercel.app
+  - **Preview URL**：https://frc-annotation-cmxvcsxx1-[team].vercel.app
 
 ### Prisma 7 + Next.js 16 + Vercel 整合踩雷
 - Prisma 7 `prisma.config.ts` **不會自動載入 `.env`**（Prisma 6 會）→ 解法：`pnpm dlx dotenv-cli -e .env -- prisma ...`
@@ -2258,7 +2258,7 @@ Production 平台（`https://frc-annotation.vercel.app`）端到端冒煙測試�
 - `vercel deploy` 預設會上傳 local `.env`（已被 Vercel 平台警告）→ 解法：`.vercelignore` 排除
 
 ### 清理待辦（非 blocking）
-- Vercel dashboard 有 2 個孤兒 blob store（`frc-annotation-blob2`, `frc-annotation-blob3`）是之前互動式 CLI 嘗試留下的，沒連到任何 project，無 runtime 成本，但占用 Hobby 方案 blob quota。有空可從 https://vercel.com/0908869905s-projects/~/stores 手動刪
+- Vercel dashboard 有 2 個孤兒 blob store（`frc-annotation-blob2`, `frc-annotation-blob3`）是之前互動式 CLI 嘗試留下的，沒連到任何 project，無 runtime 成本，但占用 Hobby 方案 blob quota。有空可從 https://vercel.com/[team]/~/stores 手動刪
 
 ### 下一步
 **M0 整個 milestone 已完成**（7/7 task + bonus: `.vercelignore`、`postinstall` script）。可以進入 **M1 — Auth + Whitelist + Roles**。

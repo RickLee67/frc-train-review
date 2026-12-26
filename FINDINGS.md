@@ -1910,7 +1910,7 @@ type FakeSession = {
 
 ### 發現 L：`vercel git connect` 不寫 rootDirectory，monorepo 子目錄 Next.js 需手動透過 REST API PATCH
 
-**問題**：repo 是 `frc-train-review/` 根，Next.js 專案在 `web/` 子目錄。先前用 `vercel deploy --prod --yes` 從 `web/` 直接跑都好好的。昨晚 `vercel git connect https://github.com/0908869905/frc-train-review.git` 把 GitHub 接上後，push master 觸發的 auto-deploy 直接失敗：
+**問題**：repo 是 `frc-train-review/` 根，Next.js 專案在 `web/` 子目錄。先前用 `vercel deploy --prod --yes` 從 `web/` 直接跑都好好的。昨晚 `vercel git connect https://github.com/RickLee67/frc-train-review.git` 把 GitHub 接上後，push master 觸發的 auto-deploy 直接失敗：
 ```
 Skipping build cache since Package Manager changed from "pnpm" to "npm"
 Error: No Next.js version detected. Make sure your package.json has "next" in
